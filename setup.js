@@ -2,8 +2,8 @@
 // You can change these colors:
 const THEME = {
   upperBackground: "midnightblue",
-  ground: "slategrey",
-  lowerBackground: "darkgreen",
+  ground: "darkgrey",
+  lowerBackground: "burgendygreen",
 };
 
 // These control the ground position and height:

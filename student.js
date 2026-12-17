@@ -96,6 +96,7 @@ function handleHallebotGenericCollisions() {
    if (health <= 0 && currentAnimationType !== animationTypes.frontDeath) {
     currentAnimationType = animationTypes.frontDeath;
     frameIndex = 0;
+  }
 }
 
 function triggerLevelTransition() {
@@ -103,9 +104,12 @@ function triggerLevelTransition() {
   gameObjects = [];
 
   if (currentLevelIndex >= LEVELS.length) {
-    player.winConditionMet = true;
-  } else {
-    currentLevel = LEVELS[currentLevelIndex];
-    generateLevel();
+    currentLevelIndex = 0;
+    for (let i = 0; i < LEVELS.length; i++) {
+      LEVELS[i].speed += 0.5;
+    }
   }
+
+  currentLevel = LEVELS[currentLevelIndex];
+  generateLevel();
 }

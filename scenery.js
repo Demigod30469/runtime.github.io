@@ -6,6 +6,16 @@
 
 // TODO 1: Create more scenery instances
 const scenery = {
+  sky: {
+    imageUrl: "images/backgrounds/sky.png",
+    loopWidth: 0,
+    instances: [{ x: 0, y: 350, width: 1400, height: 350 }],
+  },
+  ground: {
+    imageUrl: "images/backgrounds/ground.png",
+    loopWidth: 0,
+    instances: [{ x: 0, y: 400, width: 1400, height: 50 }],
+  },
   moon: {
     imageUrl: "images/backgrounds/moon.png",
     loopWidth: 0,
@@ -30,4 +40,4 @@ const scenery = {
       { x: 1550, width: 45, height: 130, speedX: -1 },
     ],
   },
-};
+}

@@ -19,7 +19,7 @@ This document contains optional bonus challenges to extend the Runtime Neo auto-
 
 ### Challenge 3: Make Obstacles That Move Vertically
 
-- Make use of the `velocityY` and optionally the `minY` and `maxY` properties that objects can be given in `levels.js`.
+- Make use of the `speedY` and optionally the `minY` and `maxY` properties that objects can be given in `levels.js`.
 - Update the `moveGameObjects` function in `student.js` to handle vertical movement.
 - This can be done for any type of object.
 

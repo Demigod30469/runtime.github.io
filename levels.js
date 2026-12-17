@@ -5,14 +5,22 @@ const LEVELS = [
     name: "Level 1",
     speed: 2,
     gameObjects: [
-      { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
-      { type: "obstacle", kind: "spikes", x: 1850, y: groundY },
+      {
+        type: "obstacle",
+        kind: "spikes",
+        x: 1600,
+        y: groundY,
+        speedY: -2,
+        minY: groundY - 130,
+        maxY: groundY,
+      },
+      { type: "obstacle", kind: "spikes", x: 1850, y: groundY},
       { type: "obstacle", kind: "spikes", x: 2100, y: groundY },
       { type: "enemy", kind: "bug", x: 1450, y: groundY },
       { type: "enemy", kind: "bug", x: 1750, y: groundY },
       { type: "enemy", kind: "bug", x: 2000, y: groundY },
-      { type: "powerup", kind: "healthUp", x: 1600, y: groundY - 50 },
-      { type: "powerup", kind: "healthUp", x: 2250, y: groundY - 90 },
+      { type: "powerup", kind: "healthUp", x: 1600, y: groundY },
+      { type: "powerup", kind: "healthUp", x: 2250, y: groundY },
       {
         type: "platform",
         kind: "basicPlatform",
@@ -36,26 +44,34 @@ const LEVELS = [
         hp: 0,
       },
 
-      { type: "goal", kind: "flag", x: 2000, y: groundY },
+      { type: "goal", kind: "flag", x: 3000, y: groundY },
     ],
   },
   {
     name: "Level 2: Rooftop Rush",
     speed: 3,
     gameObjects: [
-      { type: "obstacle", kind: "spikes", x: 1400, y: groundY },
+      {
+        type: "obstacle",
+        kind: "spikes",
+        x: 1400,
+        y: groundY,
+        speedY: -2,
+        minY: groundY - 130,
+        maxY: groundY,
+      },
       { type: "obstacle", kind: "spikes", x: 1650, y: groundY },
       { type: "obstacle", kind: "spikes", x: 1900, y: groundY },
       { type: "obstacle", kind: "spikes", x: 2150, y: groundY },
-      { type: "obstacle", kind: "spikes", x: 2400, y: groundY },
+      { type: "obstacle", kind: "barrier", x: 2400, y: groundY },
       { type: "enemy", kind: "bug", x: 1500, y: groundY },
       { type: "enemy", kind: "bug", x: 1750, y: groundY },
       { type: "enemy", kind: "bug", x: 2000, y: groundY },
       { type: "enemy", kind: "bug", x: 2250, y: groundY },
       { type: "enemy", kind: "bug", x: 2500, y: groundY },
-      { type: "powerup", kind: "healthUp", x: 1350, y: groundY - 50 },
-      { type: "powerup", kind: "healthUp", x: 2050, y: groundY - 90 },
-      { type: "powerup", kind: "healthUp", x: 2550, y: groundY - 50 },
+      { type: "powerup", kind: "healthUp", x: 1350, y: groundY },
+      { type: "powerup", kind: "healthUp", x: 2050, y: groundY },
+      { type: "powerup", kind: "megaHealth", x: 2550, y: groundY },
       {
         type: "platform",
         kind: "basicPlatform",
@@ -92,13 +108,21 @@ const LEVELS = [
     name: "Level 3: The Final Challenge",
     speed: 4,
     gameObjects: [
-      { type: "obstacle", kind: "spikes", x: 1350, y: groundY },
+      {
+        type: "obstacle",
+        kind: "spikes",
+        x: 1350,
+        y: groundY,
+        speedY: -2,
+        minY: groundY - 130,
+        maxY: groundY,
+      },
       { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
       { type: "obstacle", kind: "spikes", x: 1850, y: groundY },
       { type: "obstacle", kind: "spikes", x: 2100, y: groundY },
       { type: "obstacle", kind: "spikes", x: 2350, y: groundY },
       { type: "obstacle", kind: "spikes", x: 2600, y: groundY },
-      { type: "obstacle", kind: "spikes", x: 2850, y: groundY },
+      { type: "obstacle", kind: "barrier", x: 2850, y: groundY },
       { type: "platform", kind: "basicPlatform", x: 700, y: groundY - 60 },
       {
         type: "platform",
@@ -122,20 +146,39 @@ const LEVELS = [
         y: groundY - 80,
         contactHealthChange: -10,
       },
-      { type: "powerup", kind: "healthUp", x: 900, y: groundY - 50 },
-      { type: "powerup", kind: "healthUp", x: 1500, y: groundY - 90 },
-      { type: "powerup", kind: "healthUp", x: 2400, y: groundY - 100 },
-      { type: "powerup", kind: "healthUp", x: 2900, y: groundY - 50 },
+      { type: "powerup", kind: "healthUp", x: 900, y: groundY },
+      { type: "powerup", kind: "healthUp", x: 1500, y: groundY },
+      { type: "powerup", kind: "healthUp", x: 2400, y: groundY },
+      { type: "powerup", kind: "megaHealth", x: 2900, y: groundY },
       { type: "enemy", kind: "bug", x: 1250, y: groundY },
       { type: "enemy", kind: "bug", x: 1550, y: groundY },
       { type: "enemy", kind: "bug", x: 1800, y: groundY },
       { type: "enemy", kind: "bug", x: 2150, y: groundY },
       { type: "enemy", kind: "bug", x: 2500, y: groundY },
-      { type: "enemy", kind: "bug", x: 2800, y: groundY },
+      //{ type: "enemy", kind: "BossBug", x: 2800, y: groundY },
       { type: "goal", kind: "flag", x: 3200, y: groundY },
     ],
   },
 ];
+/*ai helped me fix this when it would not work
+it counts the objects and mutiplies there x value by 1.75 so all spaces grow eqaully*/
+const LEVEL_SPACING_FACTOR = 1.75;
+const DUPLICATE_OBJECT_OFFSET = 100;
+
+for (const level of LEVELS) {
+  const firstObjectX = Math.min(...level.gameObjects.map((object) => object.x));
+  const objectsAtX = new Map();
+
+  for (const object of level.gameObjects) {
+    const originalX = object.x;
+    const samePositionCount = objectsAtX.get(originalX) || 0;
+    object.x =
+      firstObjectX +
+      (originalX - firstObjectX) * LEVEL_SPACING_FACTOR +
+      samePositionCount * DUPLICATE_OBJECT_OFFSET;
+    objectsAtX.set(originalX, samePositionCount + 1);
+  }
+}
 
 let currentLevel = LEVELS[0];
 let currentLevelIndex = 0;
@@ -161,6 +204,23 @@ const DEFAULT_VALUES = {
       hp: 0,
       collect: false,
     },
+    barrier: {
+      imageUrl: "images/interactable/basicPlatform.png",
+      width: 90,
+      height: 60,
+      hitWidth: 82,
+      hitHeight: 56,
+      speedX: 0,
+      speedY: 0,
+      minY: 0,
+      maxY: 0,
+      contactHealthChange: -10,
+      contactScoreChange: 0,
+      projectileHealthChange: 0,
+      projectileScoreChange: 0,
+      hp: 0,
+      collect: false,
+    },
   },
   enemy: {
     bug: {
@@ -173,11 +233,28 @@ const DEFAULT_VALUES = {
       speedY: 0,
       minY: 0,
       maxY: groundY - 75,
-      contactHealthChange: -30,
+      contactHealthChange: -10,
       contactScoreChange: 0,
       projectileHealthChange: 0,
       projectileScoreChange: 50,
       hp: 3,
+      collect: false,
+    },
+    BossBug: {
+      imageUrl: "images/interactable/bug.png",
+      width: 200,
+      height: 200,
+      hitWidth: 200,
+      hitHeight: 200,
+      speedX: 0,
+      speedY: 0,
+      minY: 0,
+      maxY: groundY - 90,
+      contactHealthChange: -400,
+      contactScoreChange: 1000,
+      projectileHealthChange: 0,
+      projectileScoreChange: 75,
+      hp: 5,
       collect: false,
     },
   },
@@ -192,8 +269,25 @@ const DEFAULT_VALUES = {
       speedY: 0,
       minY: 0,
       maxY: groundY - 32,
-      contactHealthChange: +20,
+      contactHealthChange: +50,
       contactScoreChange: 0,
+      projectileHealthChange: 0,
+      projectileScoreChange: 0,
+      hp: 0,
+      collect: true,
+    },
+    megaHealth: {
+      imageUrl: "images/interactable/healthUp.png",
+      width: 44,
+      height: 44,
+      hitWidth: 44,
+      hitHeight: 44,
+      speedX: 0,
+      speedY: 0,
+      minY: 0,
+      maxY: groundY - 44,
+      contactHealthChange: +199,
+      contactScoreChange: +25,
       projectileHealthChange: 0,
       projectileScoreChange: 0,
       hp: 0,
